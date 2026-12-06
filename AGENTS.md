@@ -1,37 +1,39 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Claude Code, Codex, etc.) working in this repository.
+このリポジトリで作業する AI コーディングエージェント（Claude Code、Codex など）向けのガイドです。
 
-## What this repository is
+## このリポジトリについて
 
-A collection of slide decks managed as code. There is **no repository-wide slide tool**. Each deck lives in its own directory under `decks/` and chooses its own tool (Marp, Slidev, reveal.js, ...).
+スライドをコードとして管理するリポジトリです。**リポジトリ全体で共通のスライドツールはありません**。各デッキは `decks/` 配下の専用ディレクトリに置き、デッキごとにツール（Marp、Slidev、Peitho など）を選びます。
 
-## Hard rules
+## 必ず守ること
 
-- Never install a slide tool, `package.json`, or tool config at the repository root. Everything a deck needs goes inside `decks/<deck-name>/`.
-- Do not change one deck's files when working on another deck.
-- Never commit `node_modules/`, `dist/`, `.env*`, or `.claude/settings.local.json`.
-- Commit `package-lock.json` when you add or change dependencies.
+- スライドツール、`package.json`、ツールの設定ファイルをリポジトリ直下に置かない。デッキに必要なものはすべて `decks/<deck-name>/` の中に置く。
+- あるデッキの作業中に、別のデッキのファイルを変更しない。
+- `node_modules/`、`dist/`、`.env*`、`.claude/settings.local.json` をコミットしない。
+- 依存関係を追加・変更したら `package-lock.json` もコミットする。
 
-## Deck conventions
+## デッキの規約
 
-- Directory name: `decks/<deck-name>/`, lowercase letters, digits, and hyphens only.
-- Every deck has a `README.md` with its title, the tool it uses, and how to build and preview it.
-- Node-based decks provide npm scripts:
-  - `build` — writes the output to `dist/` (CI runs this).
-  - `dev` — local preview (optional).
-- Keep images and other assets inside the deck directory, for example `decks/<deck-name>/assets/`.
+- ディレクトリ名は `decks/<deck-name>/`。英小文字・数字・ハイフンのみを使う。
+- 各デッキに `README.md` を置き、タイトル、使っているツール、ビルドとプレビューの方法を書く。
+- Node 系のデッキは次の npm スクリプトを用意する。
+  - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）。
+  - `dev`: ローカルプレビュー（任意）。
+- 画像などのアセットはデッキのディレクトリ内に置く（例: `decks/<deck-name>/assets/`）。
 
-## Common commands
+## よく使うコマンド
 
-Run these from inside a deck directory:
+デッキのディレクトリ内で実行します。
 
 ```sh
-npm ci          # install dependencies
-npm run build   # build into dist/
-npm run dev     # preview, if the deck defines it
+npm ci          # 依存関係をインストール
+npm run build   # dist/ にビルド
+npm run dev     # プレビュー（デッキが定義している場合）
 ```
 
-## Language
+## 言語
 
-The repository owner writes in Japanese. Deck content may be in Japanese or English; follow the language already used in the deck. Write commit messages in English.
+- このファイルを含むドキュメントは日本語で書く。
+- デッキの本文は日本語・英語のどちらでもよい。そのデッキで既に使われている言語に合わせる。
+- コミットメッセージは英語で書く。
