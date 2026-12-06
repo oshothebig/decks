@@ -15,7 +15,7 @@
 
 ## デッキの規約
 
-- デッキのディレクトリはリポジトリ直下に `<deck-name>/` として置く。英小文字・数字・ハイフンのみを使い、`scripts` など既存のディレクトリ名とは重ねない。
+- デッキのディレクトリはリポジトリ直下に `<deck-name>/` として置く。英小文字・数字・ハイフンのみを使う。
 - 各デッキに `README.md` を置き、タイトル、使っているツール、ビルドとプレビューの方法を書く。
 - Node 系のデッキは次の npm スクリプトを用意する。
   - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）。
@@ -24,7 +24,7 @@
 
 ## 環境
 
-- クラウドセッション: `scripts/cloud-setup.sh` は環境のセットアップスクリプト（PDF 出力用の日本語フォントを入れる）。`scripts/session-start.sh` は SessionStart フックとして動き、各デッキの npm 依存関係をインストールする。Claude プロジェクトのスレッドではリポジトリのフックが実行されないため、依存関係が足りなければ `CLAUDE_CODE_REMOTE=true bash scripts/session-start.sh` を手動で実行する。
+- クラウドセッション: `.claude/scripts/cloud-setup.sh` は環境のセットアップスクリプト（PDF 出力用の日本語フォントを入れる）。`.claude/scripts/session-start.sh` は SessionStart フックとして動き、各デッキの npm 依存関係をインストールする。Claude プロジェクトのスレッドではリポジトリのフックが実行されないため、依存関係が足りなければ `CLAUDE_CODE_REMOTE=true bash .claude/scripts/session-start.sh` を手動で実行する。
 
 ## Pull Request
 
