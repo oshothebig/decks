@@ -24,7 +24,7 @@
 
 ## 環境
 
-- クラウドセッション: `.claude/scripts/cloud-setup.sh` は環境のセットアップスクリプト（PDF 出力用の日本語フォントを入れる）。`.claude/scripts/session-start.sh` は SessionStart フックとして動き、各デッキの npm 依存関係をインストールする。Claude プロジェクトのスレッドではリポジトリのフックが実行されないため、依存関係が足りなければ `CLAUDE_CODE_REMOTE=true bash .claude/scripts/session-start.sh` を手動で実行する。
+- クラウドセッション: `.claude/scripts/cloud-setup.sh` は環境のセットアップスクリプト（PDF 出力用の日本語フォントを入れる）。`.claude/scripts/cloud-session-start.sh` は SessionStart フックとして動き、各デッキの npm 依存関係をインストールする。Claude プロジェクトのスレッドではリポジトリのフックが実行されないため、依存関係が足りなければ `CLAUDE_CODE_REMOTE=true bash .claude/scripts/cloud-session-start.sh` を手動で実行する。
 - CI: `.github/workflows/build-decks.yml` は変更のあったデッキだけをビルドする。
 
 ## Pull Request
