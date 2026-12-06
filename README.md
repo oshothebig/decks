@@ -15,7 +15,8 @@ A collection of slide decks authored and managed as code.
 │       ├── README.md       # 概要、使っているツール、ビルド方法
 │       ├── package.json    # ツールと "build" スクリプト（Node 系ツールの場合）
 │       └── ...             # スライド本体、画像など
-└── AGENTS.md               # AI エージェント向けの作業ルール（Claude Code も読み込む）
+├── AGENTS.md               # AI エージェント向けの作業ルール
+└── CLAUDE.md               # AGENTS.md を読み込むだけのファイル
 ```
 
 ## デッキの規約
@@ -29,4 +30,4 @@ A collection of slide decks authored and managed as code.
 
 ## Claude Code で作業する
 
-- 作業ルールは [AGENTS.md](AGENTS.md) にまとめています。Claude Code も AGENTS.md を読み込むため、CLAUDE.md は置いていません。
+- 作業ルールは [AGENTS.md](AGENTS.md) にまとめています。`CLAUDE.md` は `@AGENTS.md` で読み込むだけです。Claude Code は `CLAUDE.local.md` があると AGENTS.md を自動で読まなくなるため、明示的に取り込んでいます。
