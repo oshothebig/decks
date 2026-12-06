@@ -1,0 +1,7 @@
+[tools]
+just = "1.59.0"
+node = "lts"
+
+[settings]
+lockfile = true
+locked = true
