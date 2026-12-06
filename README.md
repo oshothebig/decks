@@ -1,2 +1,37 @@
 # decks
+
 A collection of slide decks authored and managed as code.
+
+スライドをコードとして管理するリポジトリです。リポジトリ全体で使うスライドツールは決めず、デッキごとにディレクトリを分けて、そのディレクトリの中で好きなツール（Marp、Slidev、reveal.js など）を使います。
+
+## ディレクトリ構成
+
+```
+.
+└── decks/                  # スライドはすべてここに置く
+    └── <deck-name>/        # 1 デッキ = 1 ディレクトリ
+        ├── README.md       # 概要、使っているツール、ビルド方法
+        ├── package.json    # ツールと "build" スクリプト（Node 系ツールの場合）
+        └── ...             # スライド本体、画像など
+```
+
+## デッキの規約
+
+- ディレクトリ名は `decks/<deck-name>/`。`<deck-name>` は英小文字・数字・ハイフンのみ（例: `2026-12-team-kickoff`）。
+- 各デッキは自己完結させる。依存関係、設定ファイル、画像はすべてそのディレクトリの中に置き、リポジトリ直下には置かない。
+- 各デッキに `README.md` を置き、タイトル、使っているツール、ビルド・プレビュー方法を書く。
+- Node 系ツールを使う場合は `package.json` に次のスクリプトを用意する。
+  - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）
+  - `dev`: ローカルプレビュー（任意）
+- `package-lock.json` はコミットする。`node_modules/` と `dist/` はコミットしない。
+
+## 新しいデッキの始め方
+
+```sh
+mkdir -p decks/<deck-name> && cd decks/<deck-name>
+npm init -y
+# 例: Marp の場合
+npm install --save-dev @marp-team/marp-cli
+npm pkg set scripts.build="marp slides.md -o dist/index.html"
+npm pkg set scripts.dev="marp -s ."
+```
