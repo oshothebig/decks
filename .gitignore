@@ -8,7 +8,25 @@ __pycache__/
 /decks/*/dist/
 /decks/*/build/
 /decks/*/out/
-.slidev/
+
+# Marp (marp-cli writes only the files you ask for; keep them in dist/)
+# Nothing extra to ignore.
+
+# Slidev (from the create-slidev template)
+*.local
+.vite-inspect/
+.remote-assets/
+components.d.ts
+# `slidev export` writes <entry>-export.{pdf,pptx,md} or a <entry>-export/ PNG folder next to the slides
+/decks/*/*-export.pdf
+/decks/*/*-export.pptx
+/decks/*/*-export.md
+/decks/*/*-export/
+
+# Peitho: .peitho/ holds preview/present caches, Chrome profiles and rehearsal
+# recordings. Keep only embeds-cache/, which makes builds reproducible offline.
+/decks/*/.peitho/*
+!/decks/*/.peitho/embeds-cache/
 
 # Logs and caches
 *.log
