@@ -10,10 +10,12 @@ A collection of slide decks authored and managed as code.
 
 ```
 .
-└── <deck-name>/            # 1 デッキ = 1 ディレクトリ
-    ├── README.md           # 概要、使っているツール、ビルド方法
-    ├── package.json        # ツールと "build" スクリプト（Node 系ツールの場合）
-    └── ...                 # スライド本体、画像など
+├── <deck-name>/            # 1 デッキ = 1 ディレクトリ
+│   ├── README.md           # 概要、使っているツール、ビルド方法
+│   ├── package.json        # ツールと "build" スクリプト（Node 系ツールの場合）
+│   └── ...                 # スライド本体、画像など
+├── AGENTS.md               # AI エージェント向けの作業ルール
+└── CLAUDE.md               # AGENTS.md を読み込むだけのファイル
 ```
 
 ## デッキの規約
