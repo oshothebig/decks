@@ -24,7 +24,7 @@
 
 ## 環境
 
-- クラウドセッション: `.claude/scripts/cloud-setup.sh` は環境のセットアップスクリプト（PDF 出力用の日本語フォントを入れる）。`.claude/scripts/cloud-session-start.sh` はクラウドセッション開始時に動く SessionStart フック（現在は何もしない）。セッションごとの準備が必要になったらここに追加する。
+- クラウドセッション: `.claude/scripts/cloud-session-start.sh` はクラウドセッション開始時に動く SessionStart フック（現在は何もしない）。セッションごとの準備が必要になったらここに追加する。
 - CI: `.github/workflows/build-decks.yml` は変更のあったデッキだけをビルドする。
 
 ## Pull Request
