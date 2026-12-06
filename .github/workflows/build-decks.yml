@@ -1,0 +1,91 @@
+name: Build decks
+
+# Builds every deck under decks/ that changed. Each deck chooses its own tool,
+# so this workflow only relies on a common contract:
+#   decks/<name>/package.json with a "build" script.
+# Decks without package.json are skipped.
+
+on:
+  pull_request:
+    paths:
+      - "decks/**"
+      - ".github/workflows/build-decks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "decks/**"
+      - ".github/workflows/build-decks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    name: Detect changed decks
+    runs-on: ubuntu-latest
+    outputs:
+      decks: ${{ steps.list.outputs.decks }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: List decks to build
+        id: list
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] \
+            || [ -z "$BASE_SHA" ] \
+            || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null \
+            || git diff --name-only "$BASE_SHA" HEAD | grep -q '^.github/workflows/build-decks.yml$'; then
+            # Build everything
+            candidates=$(find decks -mindepth 1 -maxdepth 1 -type d -printf '%f\n')
+          else
+            candidates=$(git diff --name-only "$BASE_SHA" HEAD -- decks/ | cut -d/ -f2 | sort -u)
+          fi
+
+          decks=$(for d in $candidates; do
+            [ -f "decks/$d/package.json" ] && echo "$d"
+          done | jq -R . | jq -cs .)
+          echo "decks=${decks:-[]}" >> "$GITHUB_OUTPUT"
+          echo "Decks to build: ${decks:-[]}"
+
+  build:
+    name: Build ${{ matrix.deck }}
+    needs: detect
+    if: needs.detect.outputs.decks != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        deck: ${{ fromJSON(needs.detect.outputs.decks) }}
+    defaults:
+      run:
+        working-directory: decks/${{ matrix.deck }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v7
+        with:
+          name: deck-${{ matrix.deck }}
+          path: decks/${{ matrix.deck }}/dist
+          if-no-files-found: ignore
