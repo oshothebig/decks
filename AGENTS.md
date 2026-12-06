@@ -22,6 +22,10 @@
   - `dev`: ローカルプレビュー（任意）。
 - 画像などのアセットはデッキのディレクトリ内に置く（例: `<deck-name>/assets/`）。
 
+## 環境
+
+- クラウドセッション: `scripts/cloud-setup.sh` は環境のセットアップスクリプト（PDF 出力用の日本語フォントを入れる）。`scripts/session-start.sh` は SessionStart フックとして動き、各デッキの npm 依存関係をインストールする。Claude プロジェクトのスレッドではリポジトリのフックが実行されないため、依存関係が足りなければ `CLAUDE_CODE_REMOTE=true bash scripts/session-start.sh` を手動で実行する。
+
 ## Pull Request
 
 - タイトルは英語で書く（例: `Add Slidev deck for team kickoff`）。

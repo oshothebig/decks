@@ -14,6 +14,10 @@ A collection of slide decks authored and managed as code.
 │   ├── README.md           # 概要、使っているツール、ビルド方法
 │   ├── package.json        # ツールと "build" スクリプト（Node 系ツールの場合）
 │   └── ...                 # スライド本体、画像など
+├── scripts/
+│   ├── cloud-setup.sh      # Claude Code クラウド環境のセットアップスクリプト
+│   └── session-start.sh    # Claude Code の SessionStart フック
+├── .claude/settings.json   # Claude Code のプロジェクト設定
 ├── AGENTS.md               # AI エージェント向けの作業ルール
 └── CLAUDE.md               # AGENTS.md を読み込むだけのファイル
 ```
@@ -26,3 +30,8 @@ A collection of slide decks authored and managed as code.
 - Node 系ツールを使う場合は `package.json` に次のスクリプトを用意する。
   - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）
   - `dev`: ローカルプレビュー（任意）
+
+## Claude Code で作業する
+
+- **クラウド環境**: claude.ai/code の環境設定で、Setup script に [`scripts/cloud-setup.sh`](scripts/cloud-setup.sh) の内容を貼り付けてください（日本語フォントをインストールし、PDF 出力の文字化けを防ぎます）。
+- **SessionStart フック**: `.claude/settings.json` から [`scripts/session-start.sh`](scripts/session-start.sh) を呼び、クラウドセッションでは各デッキの npm 依存関係をインストールします。ローカルでは何もしません。Claude プロジェクトのスレッドではリポジトリのフックが実行されないため、必要なら Claude にこのスクリプトを実行させてください。
