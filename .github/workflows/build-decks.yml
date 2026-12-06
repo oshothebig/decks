@@ -3,7 +3,7 @@ name: Build decks
 # Builds every deck that changed. Decks are top-level directories and each one
 # chooses its own tool, so this workflow only relies on a common contract:
 #   <deck-name>/package.json with a "build" script.
-# Directories without package.json (scripts/, etc.) are skipped.
+# Directories without package.json are skipped.
 
 on:
   pull_request:
