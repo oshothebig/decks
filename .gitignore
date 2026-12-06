@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+
+# Build outputs (each deck builds into its own dist/)
+/decks/*/dist/
+/decks/*/build/
+/decks/*/out/
+.slidev/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.cache/
+.eslintcache
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code personal settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
