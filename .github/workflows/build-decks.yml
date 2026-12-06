@@ -48,7 +48,7 @@ jobs:
             # Build everything
             candidates=$(find decks -mindepth 1 -maxdepth 1 -type d -printf '%f\n')
           else
-            candidates=$(git diff --name-only "$BASE_SHA" HEAD -- decks/ | cut -d/ -f2 | sort -u)
+            candidates=$(git diff --no-renames --name-only "$BASE_SHA" HEAD -- decks/ | cut -d/ -f2 | sort -u)
           fi
 
           decks=$(for d in $candidates; do

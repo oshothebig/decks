@@ -5,9 +5,9 @@ node_modules/
 __pycache__/
 
 # Build outputs (each deck builds into its own dist/)
-dist/
-build/
-out/
+/decks/*/dist/
+/decks/*/build/
+/decks/*/out/
 .slidev/
 
 # Logs and caches
