@@ -22,17 +22,6 @@
   - `dev`: ローカルプレビュー（任意）。
 - 画像などのアセットはデッキのディレクトリ内に置く（例: `<deck-name>/assets/`）。
 
-## よく使うコマンド
-
-デッキのディレクトリ内で実行します。
-
-```sh
-npm ci          # package-lock.json に記録されたバージョンどおりに依存関係をインストール（既存デッキで作業を始めるとき）
-npm install     # 依存関係を追加・更新するとき（package-lock.json も更新されるのでコミットする）
-npm run build   # dist/ にビルド
-npm run dev     # プレビュー（デッキが定義している場合）
-```
-
 ## Pull Request
 
 - タイトルは英語で書く（例: `Add Slidev deck for team kickoff`）。
