@@ -30,7 +30,3 @@ A collection of slide decks authored and managed as code.
 - Node 系ツールを使う場合は `package.json` に次のスクリプトを用意する。
   - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）
   - `dev`: ローカルプレビュー（任意）
-
-## Claude Code で作業する
-
-- **SessionStart フック**: `.claude/settings.json` から [`.claude/scripts/cloud-session-start.sh`](.claude/scripts/cloud-session-start.sh) を呼びます。クラウドセッションの開始時に必要な準備を書くための土台で、今は何もしません（ローカルでも何もしません）。

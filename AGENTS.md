@@ -24,7 +24,8 @@
 
 ## 環境
 
-- クラウドセッション: `.claude/scripts/cloud-session-start.sh` はクラウドセッション開始時に動く SessionStart フック（現在は何もしない）。セッションごとの準備が必要になったらここに追加する。
+- クラウドセッション: `.claude/scripts/cloud-session-start.sh` はクラウドセッション開始時に動く SessionStart フック（`.claude/settings.json` で設定）。セッションごとの準備が必要になったらここに追加する。
+- Claude Projects から起動されたクラウドスレッドではリポジトリの hook が実行されない。その場合は作業を始める前に `bash .claude/scripts/cloud-session-start.sh` を実行する。
 
 ## Pull Request
 
