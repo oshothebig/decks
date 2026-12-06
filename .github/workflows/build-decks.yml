@@ -1,0 +1,88 @@
+name: Build decks
+
+# Builds every deck that changed. Decks are top-level directories and each one
+# chooses its own tool, so this workflow only relies on a common contract:
+#   <deck-name>/package.json with a "build" script.
+# Directories without package.json (scripts/, etc.) are skipped.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel superseded runs only within a pull request. Each push to main builds
+# its own diff, so those runs must not cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    name: Detect changed decks
+    runs-on: ubuntu-latest
+    outputs:
+      decks: ${{ steps.list.outputs.decks }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: List decks to build
+        id: list
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] \
+            || [ -z "$BASE_SHA" ] \
+            || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null \
+            || git diff --name-only "$BASE_SHA" HEAD | grep -q '^.github/workflows/build-decks.yml$'; then
+            # Build everything
+            candidates=$(find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n')
+          else
+            # Top-level directories that contain a changed file (-z keeps non-ASCII paths unquoted)
+            candidates=$(git diff --no-renames --name-only -z "$BASE_SHA" HEAD | cut -z -s -d/ -f1 | { grep -z -v '^\.' || true; } | sort -zu | tr '\0' '\n')
+          fi
+
+          decks=$(for d in $candidates; do
+            if [ -f "$d/package.json" ]; then echo "$d"; fi
+          done | jq -R . | jq -cs .)
+          echo "decks=${decks:-[]}" >> "$GITHUB_OUTPUT"
+          echo "Decks to build: ${decks:-[]}"
+
+  build:
+    name: Build ${{ matrix.deck }}
+    needs: detect
+    if: needs.detect.outputs.decks != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        deck: ${{ fromJSON(needs.detect.outputs.decks) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.deck }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v7
+        with:
+          name: deck-${{ matrix.deck }}
+          path: ${{ matrix.deck }}/dist
+          if-no-files-found: ignore

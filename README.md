@@ -18,6 +18,7 @@ A collection of slide decks authored and managed as code.
 │   ├── cloud-setup.sh      # Claude Code クラウド環境のセットアップスクリプト
 │   └── session-start.sh    # Claude Code の SessionStart フック
 ├── .claude/settings.json   # Claude Code のプロジェクト設定
+├── .github/workflows/      # GitHub Actions
 ├── AGENTS.md               # AI エージェント向けの作業ルール
 └── CLAUDE.md               # AGENTS.md を読み込むだけのファイル
 ```
@@ -30,6 +31,10 @@ A collection of slide decks authored and managed as code.
 - Node 系ツールを使う場合は `package.json` に次のスクリプトを用意する。
   - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）
   - `dev`: ローカルプレビュー（任意）
+
+## CI（GitHub Actions）
+
+`.github/workflows/build-decks.yml` が、変更のあったデッキだけを `npm ci && npm run build` でビルドし、`dist/` を成果物としてアップロードします。`package.json` のないデッキはスキップされます。手動実行（workflow_dispatch）では全デッキをビルドします。
 
 ## Claude Code で作業する
 
