@@ -2,7 +2,9 @@
 
 A collection of slide decks authored and managed as code.
 
-スライドをコードとして管理するリポジトリです。リポジトリ全体で使うスライドツールは決めず、デッキごとにディレクトリを分けて、そのディレクトリの中で好きなツール（Marp、Slidev、reveal.js など）を使います。
+スライドを管理するリポジトリです。デッキごとにディレクトリを分けて、そのディレクトリごとに使うツールを決めてスライドを作成します。
+
+[Marp](https://marp.app/), [Slidev](https://sli.dev/), [Peitho](https://github.com/mizzy/peitho) などを使うのを想定しています。
 
 ## ディレクトリ構成
 
@@ -24,18 +26,6 @@ A collection of slide decks authored and managed as code.
 - Node 系ツールを使う場合は `package.json` に次のスクリプトを用意する。
   - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）
   - `dev`: ローカルプレビュー（任意）
-- `package-lock.json` はコミットする。`node_modules/` と `dist/` はコミットしない。
-
-## 新しいデッキの始め方
-
-```sh
-mkdir -p decks/<deck-name> && cd decks/<deck-name>
-npm init -y
-# 例: Marp の場合
-npm install --save-dev @marp-team/marp-cli
-npm pkg set scripts.build="marp slides.md -o dist/index.html"
-npm pkg set scripts.dev="marp -s ."
-```
 
 ## Claude Code で作業する
 
