@@ -35,7 +35,3 @@ A collection of slide decks authored and managed as code.
 ## CI（GitHub Actions）
 
 `.github/workflows/build-decks.yml` が、変更のあったデッキだけを `npm ci && npm run build` でビルドし、`dist/` を成果物としてアップロードします。`package.json` のないデッキはスキップされます。手動実行（workflow_dispatch）では全デッキをビルドします。
-
-## Claude Code で作業する
-
-- **SessionStart フック**: `.claude/settings.json` から [`.claude/scripts/cloud-session-start.sh`](.claude/scripts/cloud-session-start.sh) を呼びます。クラウドセッションの開始時に必要な準備を書くための土台で、今は何もしません（ローカルでも何もしません）。
