@@ -26,7 +26,3 @@ A collection of slide decks authored and managed as code.
 - Node 系ツールを使う場合は `package.json` に次のスクリプトを用意する。
   - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）
   - `dev`: ローカルプレビュー（任意）
-
-## Claude Code で作業する
-
-- 作業ルールは [AGENTS.md](AGENTS.md) にまとめています。`CLAUDE.md` は `@AGENTS.md` で読み込むだけです。Claude Code は `CLAUDE.local.md` があると AGENTS.md を自動で読まなくなるため、明示的に取り込んでいます。
