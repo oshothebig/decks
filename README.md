@@ -18,6 +18,7 @@ A collection of slide decks authored and managed as code.
 │   ├── settings.json       # Claude Code のプロジェクト設定
 │   └── scripts/
 │       └── cloud-session-start.sh # Claude Code の SessionStart フック
+├── .editorconfig           # エディタ共通の書式設定（文字コード、改行、インデント）
 ├── AGENTS.md               # AI エージェント向けの作業ルール
 └── CLAUDE.md               # AGENTS.md を読み込むだけのファイル
 ```
