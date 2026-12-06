@@ -28,5 +28,5 @@ A collection of slide decks authored and managed as code.
 - 各デッキは自己完結させる。依存関係、設定ファイル、画像はすべてそのディレクトリの中に置く。
 - 各デッキに `README.md` を置き、タイトル、使っているツール、ビルド・プレビュー方法を書く。
 - Node 系ツールを使う場合は `package.json` に次のスクリプトを用意する。
-  - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）
+  - `build`: 成果物を `dist/` に出力する
   - `dev`: ローカルプレビュー（任意）
