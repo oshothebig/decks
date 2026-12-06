@@ -15,12 +15,17 @@
 
 ## デッキの規約
 
-- デッキのディレクトリはリポジトリ直下に `<deck-name>/` として置く。英小文字・数字・ハイフンのみを使い、`scripts` など既存のディレクトリ名とは重ねない。
+- デッキのディレクトリはリポジトリ直下に `<deck-name>/` として置く。英小文字・数字・ハイフンのみを使う。
 - 各デッキに `README.md` を置き、タイトル、使っているツール、ビルドとプレビューの方法を書く。
 - Node 系のデッキは次の npm スクリプトを用意する。
   - `build`: 成果物を `dist/` に出力する（CI はこれを実行する）。
   - `dev`: ローカルプレビュー（任意）。
 - 画像などのアセットはデッキのディレクトリ内に置く（例: `<deck-name>/assets/`）。
+
+## 環境
+
+- クラウドセッション: `.claude/scripts/cloud-session-start.sh` はクラウドセッション開始時に動く SessionStart フック（`.claude/settings.json` で設定）。セッションごとの準備が必要になったらここに追加する。
+- Claude Projects から起動されたクラウドスレッドではリポジトリの hook が実行されない。その場合は作業を始める前に `bash .claude/scripts/cloud-session-start.sh` を実行する。
 
 ## Pull Request
 
