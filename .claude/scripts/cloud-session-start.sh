@@ -18,12 +18,6 @@ root="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 # decks whose files are unchanged since the last install are skipped to keep
 # session start fast. npm ci is used when a lockfile exists so the installed
 # versions match the lockfile exactly.
-# Install npm dependencies for every deck (a top-level directory with
-# package.json), so Claude can build or preview any deck right away.
-# A stamp file records the hashes of package.json and package-lock.json;
-# decks whose files are unchanged since the last install are skipped to keep
-# session start fast. npm ci is used when a lockfile exists so the installed
-# versions match the lockfile exactly.
 for pkg in "$root"/*/package.json; do
   [ -f "$pkg" ] || continue
   dir="$(dirname "$pkg")"
