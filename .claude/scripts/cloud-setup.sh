@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Setup script for Claude Code cloud environments.
 #
 # Paste this file into the environment's "Setup script" field on claude.ai/code
