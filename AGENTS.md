@@ -24,7 +24,7 @@
 
 ## 環境
 
-- 開発ツール（just、Node.js）は直下の `mise.toml` で管理し、バージョンは `mise.lock` で固定している。ツールを追加・更新したら `mise.lock` もコミットする。スライドツールやパッケージマネージャーは直下の `mise.toml` に入れない。
+- 開発ツールは直下の `mise.toml` で管理し、バージョンは lockfile で固定している。
 - クラウドセッション: `.claude/scripts/cloud-session-start.sh` はクラウドセッション開始時に動く SessionStart フック（`.claude/settings.json` で設定）。セッションごとの準備が必要になったらここに追加する。
 - Claude Projects から起動されたクラウドスレッドではリポジトリの hook が実行されない。その場合は作業を始める前に `bash .claude/scripts/cloud-session-start.sh` を実行する。
 
