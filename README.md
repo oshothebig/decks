@@ -32,7 +32,7 @@ A collection of slide decks authored and managed as code.
 - [just](https://just.systems/): タスクランナー。バージョンは `mise.toml` で固定。
 - [Node.js](https://nodejs.org/): LTS。実際のバージョンは `mise.lock` で固定。
 
-`mise install` でインストールします。`[tool_config]` に `locked = true` を設定しているので、このリポジトリのツールは `mise.lock` にないバージョンだとインストールされません（個人の mise 設定のツールには影響しません）。バージョンを上げるときは次のようにして、`mise.toml` と `mise.lock` の差分をコミットします。
+`mise install` でインストールします。バージョンは `mise.lock` の内容で固定されるので、`node = "lts"` でも新しい LTS が出たときに勝手に変わりません。バージョンを上げるときは次のようにして、`mise.toml` と `mise.lock` の差分をコミットします。
 
 - Node.js: `mise lock --bump node` で最新の LTS に更新する。
 - just: `mise.toml` のバージョンを書き換えてから `mise lock` を実行する。
