@@ -21,7 +21,7 @@ A collection of slide decks authored and managed as code.
 ├── .editorconfig           # エディタ共通の書式設定（文字コード、改行、インデント）
 ├── AGENTS.md               # AI エージェント向けの作業ルール
 ├── CLAUDE.md               # AGENTS.md を読み込むだけのファイル
-├── mise.toml               # リポジトリ共通の開発ツール（just、Node.js）
+├── mise.toml               # リポジトリ共通の開発ツール
 └── mise.lock               # mise が解決したツールのバージョンを固定するロックファイル
 ```
 
@@ -29,13 +29,7 @@ A collection of slide decks authored and managed as code.
 
 リポジトリ共通の開発ツールは [mise](https://mise.jdx.dev/) で管理します（`mise.toml`）。
 
-- [just](https://just.systems/): タスクランナー。バージョンは `mise.toml` で固定。
-- [Node.js](https://nodejs.org/): LTS。実際のバージョンは `mise.lock` で固定。
-
-`mise install` でインストールします。バージョンは `mise.lock` の内容で固定されるので、`node = "lts"` でも新しい LTS が出たときに勝手に変わりません。バージョンを上げるときは次のようにして、`mise.toml` と `mise.lock` の差分をコミットします。
-
-- Node.js: `mise lock --bump node` で最新の LTS に更新する。
-- just: `mise.toml` のバージョンを書き換えてから `mise lock` を実行する。
+`mise install` でインストールします。バージョンは `mise.lock` で固定されるので、勝手に変わりません。ツールを追加・更新したら、`mise.toml` と `mise.lock` の差分をコミットします。
 
 デッキで別のバージョンが必要な場合は、そのデッキのディレクトリに `mise.toml` を置いて上書きします。
 
