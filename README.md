@@ -39,7 +39,7 @@ A collection of slide decks authored and managed as code.
 
 ## デッキの追加
 
-`just new <deck-name>` で、`.templates/deck/` をコピーしてリポジトリ直下に `<deck-name>/` を作り、マーカーファイル `.deck` を置きます。雛形自体がデッキと誤認されないよう、`.deck` は雛形に含めていません。ツールは作成後にデッキの中で選んでセットアップします。
+`just new <deck-name>` で、`.templates/deck/` をコピーしてリポジトリ直下に `<deck-name>/` を作り、マーカーファイル `.deck` を置きます。ツールは作成後にデッキの中で選んでセットアップします。
 
 ## デッキの規約
 

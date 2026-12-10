@@ -13,8 +13,6 @@ new $name:
         exit 1
     fi
     cp -R .templates/deck "$name"
-    # 雛形自体がデッキと誤認されないよう、マーカーは雛形に含めずここで作る
     touch "$name/.deck"
     readme="$(<"$name/README.md")"
     printf '%s\n' "${readme//__DECK_NAME__/$name}" > "$name/README.md"
-    echo "created $name/"
