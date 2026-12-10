@@ -4,26 +4,15 @@
 default:
     @just --list
 
-# 新しいデッキのディレクトリを README.md の雛形付きで作る
+# 新しいデッキのディレクトリを .templates/deck/ から作る
 new $name:
     #!/usr/bin/env bash
     set -euo pipefail
     if [[ -e "$name" ]]; then
-        echo "error: $name は既に存在します" >&2
+        echo "error: $name already exists" >&2
         exit 1
     fi
-    mkdir "$name"
-    cat > "$name/README.md" <<EOF
-    # $name
-
-    TODO: デッキのタイトルと概要を書く。
-
-    ## ツール
-
-    TODO: 使っているツール（Marp、Slidev、Peitho など）を書く。
-
-    ## ビルドとプレビュー
-
-    TODO: ビルドとプレビューの方法を書く。
-    EOF
-    echo "created $name/README.md"
+    cp -R .templates/deck "$name"
+    readme="$(<"$name/README.md")"
+    printf '%s\n' "${readme//__DECK_NAME__/$name}" > "$name/README.md"
+    echo "created $name/"
