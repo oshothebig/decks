@@ -8,6 +8,7 @@ default:
 new $name:
     #!/usr/bin/env bash
     set -euo pipefail
+    export LC_ALL=C
     if [[ ! "$name" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
         echo "error: デッキ名には英小文字・数字・ハイフンのみを使ってください: $name" >&2
         exit 1
